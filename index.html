@@ -36,27 +36,46 @@
 <p>
 Replikativ is an umbrella for open systems focused on
 <strong>persistent state</strong>, <strong>structural sharing</strong>,
-and <strong>reproducible computation</strong>.
+and <strong>speculative computation</strong>.
 </p>
 
 <p>
-The projects published under the <code>io.replikativ</code> namespace explore
-how databases, indexes, and coordination systems can be built as immutable,
-verifiable structures rather than mutable services.
+The projects published under the <code>org.replikativ</code> namespace explore
+how databases, indexes, and coordination systems can be built as immutable, isolated
+verifiable structures rather than mutable, interferring systems.
+</p>
+
+<p>
+The open-source foundations are maintained by <a href="https://christian.weilbach.name">Christian Weilbach</a>,
+whose research in <strong>simulator-based inference</strong> and <strong>probabilistic programming</strong>
+(UBC PLAI Lab) informs the design of these systems. Intelligent systems need memory that versions, 
+persists, and branches — just as probabilistic inference requires tracking distributions over time.
 </p>
 
 <h2>Projects</h2>
+
+<p>
+  <a href="https://datahike.io" style="font-weight: 600;">datahike.io</a> — 
+  The memory layer for intelligent systems. Immutable databases, vector search, 
+  and analytics with git-like versioning.
+</p>
 
 <ul class="projects">
   <li>
     <strong>Datahike</strong> —
     an immutable Datalog database with time-travel and branching
-    (<a href="https://datahike.io">datahike.io</a>)
   </li>
   <li>
     <strong>Proximum</strong> —
-    version-controlled vector indexing on immutable storage
-    (<a href="https://datahike.io/proximum">details</a>)
+    version-controlled HNSW vector indexing
+  </li>
+  <li>
+    <strong>Scriptum</strong> —
+    git-like branching for Apache Lucene full-text search
+  </li>
+  <li>
+    <strong>Stratum</strong> —
+    SIMD-accelerated columnar analytics
   </li>
 </ul>
 
@@ -69,12 +88,13 @@ and the <code>org.replikativ</code> Maven coordinates (was <code>io.replikativ</
 </p>
 
 <p>
-For questions or commercial inquiries, contact
+For questions, commercial inquiries, or to get involved, visit
+<a href="https://datahike.io">datahike.io</a> or contact
 <a href="mailto:contact@datahike.io">contact@datahike.io</a>.
 </p>
 
 <p style="margin-top: 3rem; color: #666;">
-© Replikativ
+© Christian Weilbach
 </p>
 
 </body>
