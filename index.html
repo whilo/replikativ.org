@@ -2,101 +2,91 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Replikativ</title>
+  <title>Replikativ · Open-source libraries for versioned data and computation</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Replikativ is a collection of open systems for persistent, reproducible computation.">
+  <meta name="description" content="Explore the Replikativ open-source community. Build with versioned databases, branchable computations, search indexes and simulation tools.">
   <style>
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      max-width: 720px;
-      margin: 4rem auto;
-      padding: 0 1.5rem;
-      line-height: 1.6;
-      color: #111;
+    :root {color-scheme:light dark;--paper:#fafaf6;--ink:#172836;--muted:#42576a;--link:#174cc0;--line:#cdd5d6}
+    @media(prefers-color-scheme:dark){
+      :root {--paper:#111c24;--ink:#f1f5f8;--muted:#bacaD9;--link:#94baff;--line:#354653}
     }
-    h1, h2 {
-      line-height: 1.25;
-    }
-    a {
-      color: #0055cc;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    .projects li {
-      margin-bottom: 0.5rem;
+    body {background:var(--paper);color:var(--ink);margin:auto;padding:0 5vw;max-width:980px;font:17px/1.6 system-ui,sans-serif}
+    a {color:var(--link);text-underline-offset:.22em;text-decoration-thickness:1px}
+    a:hover {text-decoration-thickness:2px}
+    header,footer,nav {display:flex;flex-wrap:wrap;align-items:center;gap:0 1.4rem}
+    header,footer {justify-content:space-between;font-size:15px;padding:1rem 0}
+    header {border-bottom:1px solid var(--line)}
+    header a,footer a,dt a {display:inline-flex;align-items:center;min-height:44px}
+    header span,code {font: .94em ui-monospace,monospace}
+    h1,h2 {line-height:1.09;letter-spacing:-.05em;text-wrap:balance}
+    h1 {font-size:clamp(3.1rem,10vw,6.4rem);margin:.54em 0 .2em}
+    h2 {font-size:clamp(1.9rem,5vw,2.6rem);margin:0 0 .55em}
+    p,dd {max-width:65ch;color:var(--muted)}
+    .lead {font-size:clamp(20px,2.6vw,26px);line-height:1.45;letter-spacing:-.022em;max-width:52ch;margin:0}
+    svg {display:block;width:100%;margin:1.6rem 0 2rem;overflow:visible}
+    section {margin-bottom:3.2rem}
+    dl {margin:1.7rem 0}
+    dl div {border-top:1px solid var(--line);display:grid;grid-template-columns:28% 1fr;align-items:baseline;padding:.53rem 0}
+    dt {font-weight:600;font-size:19px}
+    dd {margin:0}
+    footer {border-top:1px solid var(--line);margin-bottom:2rem}
+    @media(max-width:650px){
+      dl div {display:block;padding:.5rem 0 1.1rem}
+      header span {width:100%}
+      svg {margin:1.25rem 0 2rem}
     }
   </style>
 </head>
 <body>
-
-<h1>Replikativ</h1>
-
-<p>
-Replikativ is an umbrella for open systems focused on
-<strong>persistent state</strong>, <strong>structural sharing</strong>,
-and <strong>speculative computation</strong>.
-</p>
-
-<p>
-The projects published under the <code>org.replikativ</code> namespace explore
-how databases, indexes, and coordination systems can be built as immutable, isolated
-verifiable structures rather than mutable, interferring systems.
-</p>
-
-<p>
-The open-source foundations are maintained by <a href="https://christian.weilbach.name">Christian Weilbach</a>,
-whose research in <strong>simulator-based inference</strong> and <strong>probabilistic programming</strong>
-(UBC PLAI Lab) informs the design of these systems. Intelligent systems need memory that versions, 
-persists, and branches — just as probabilistic inference requires tracking distributions over time.
-</p>
-
-<h2>Projects</h2>
-
-<p>
-  <a href="https://datahike.io" style="font-weight: 600;">datahike.io</a> — 
-  The memory layer for intelligent systems. Immutable databases, vector search, 
-  and analytics with git-like versioning.
-</p>
-
-<ul class="projects">
-  <li>
-    <strong>Datahike</strong> —
-    an immutable Datalog database with time-travel and branching
-  </li>
-  <li>
-    <strong>Proximum</strong> —
-    version-controlled HNSW vector indexing
-  </li>
-  <li>
-    <strong>Scriptum</strong> —
-    git-like branching for Apache Lucene full-text search
-  </li>
-  <li>
-    <strong>Stratum</strong> —
-    SIMD-accelerated columnar analytics
-  </li>
-</ul>
-
-<h2>Open source</h2>
-
-<p>
-Source code and artifacts are published under the
-<a href="https://github.com/replikativ">replikativ</a> GitHub organization
-and the <code>org.replikativ</code> Maven coordinates (was <code>io.replikativ</code> in the past, please upgrade).
-</p>
-
-<p>
-For questions, commercial inquiries, or to get involved, visit
-<a href="https://datahike.io">datahike.io</a> or contact
-<a href="mailto:contact@datahike.io">contact@datahike.io</a>.
-</p>
-
-<p style="margin-top: 3rem; color: #666;">
-© Christian Weilbach
-</p>
-
+<header>
+  <span>org.replikativ</span>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#community">Community</a><a href="https://github.com/replikativ">GitHub ↗</a></nav>
+</header>
+<main>
+  <h1>Replikativ</h1>
+  <p class="lead">We build open-source libraries for people who want to work from the same history and try different futures.</p>
+  <svg viewBox="0 0 980 138" aria-hidden="true" fill="var(--paper)" stroke-width="3">
+    <g stroke="currentColor">
+      <path d="M0 69H980"/>
+      <circle cx="64" cy="69" r="7"/><circle cx="196" cy="69" r="7"/><circle cx="464" cy="69" r="7"/><circle cx="926" cy="69" r="7"/>
+    </g>
+    <g stroke="#5684fb">
+      <path fill="none" d="M130 69C225 69 208 12 306 12H592C680 12 664 69 770 69"/>
+      <circle cx="130" cy="69" r="7"/><circle cx="306" cy="12" r="7"/><circle cx="416" cy="12" r="7"/><circle cx="592" cy="12" r="7"/><circle cx="770" cy="69" r="7"/>
+    </g>
+    <g stroke="#0fa586">
+      <path fill="none" d="M306 69C397 69 390 126 464 126H980"/>
+      <circle cx="306" cy="69" r="7"/><circle cx="464" cy="126" r="7"/><circle cx="638" cy="126" r="7"/><circle cx="845" cy="126" r="7"/>
+    </g>
+    <g stroke="#ac70de">
+      <path fill="none" d="M845 69C922 69 896 12 980 12"/>
+      <circle cx="845" cy="69" r="7"/><circle cx="970" cy="12" r="7"/>
+    </g>
+  </svg>
+  <section id="projects">
+    <h2>Start with a project</h2>
+    <p>A branch can share the unchanged parts of a database with the original.  That makes it practical to keep several versions around.  We’re exploring how far the same idea can take us, from a search index to a running program.</p>
+    <dl>
+      <div><dt><a href="https://github.com/replikativ/datahike">Datahike</a></dt><dd>Query a versioned database with Datalog.  Revisit an earlier state or branch from it.  <a href="https://datahike.io/">Explore Datahike</a></dd></div>
+      <div><dt><a href="https://github.com/replikativ/scriptum">Scriptum</a></dt><dd>Branch a Lucene full-text index to test changes to search.</dd></div>
+      <div><dt><a href="https://github.com/replikativ/proximum">Proximum</a></dt><dd>Keep versions of a vector index for similarity search.</dd></div>
+      <div><dt><a href="https://github.com/replikativ/stratum">Stratum</a></dt><dd>Run analytical queries over versioned columnar data.</dd></div>
+      <div><dt><a href="https://github.com/replikativ/yggdrasil">Yggdrasil</a></dt><dd>Coordinate branches across several data stores.</dd></div>
+      <div><dt><a href="https://github.com/replikativ/spindel">Spindel</a></dt><dd>Fork a running computation and continue each copy independently.</dd></div>
+      <div><dt><a href="https://github.com/replikativ/foerster">Foerster</a></dt><dd>Run probabilistic simulations with your application’s own logic.</dd></div>
+    </dl>
+    <p>See how people use these ideas in <a href="https://github.com/replikativ/kontor">Kontor</a>, a double-entry ledger, and <a href="https://simm.is/">Simmis</a>, a workspace for people and AI agents.</p>
+    <p><a href="https://github.com/replikativ">All repositories</a> · <a href="https://clojars.org/groups/org.replikativ">Packages on Clojars</a></p>
+  </section>
+  <section id="community">
+    <h2>What are you building?</h2>
+    <p>Join us in <a href="https://clojurians.slack.com/archives/CB7GJAN0L">#replikativ on Clojurians Slack</a>.  Tell us what you’re trying, share a small example or ask where to start.  If you find a bug, a failing test in the relevant repository is particularly welcome.</p>
+    <p>The work began with <a href="https://christian.weilbach.name">Christian Weilbach</a> and a question about <a href="https://github.com/replikativ/replikativ">sharing data between peers</a>.  Today the projects also draw on research in probabilistic programming and simulator-based inference.</p>
+  </section>
+</main>
+<footer>
+  <span>© Christian Weilbach</span>
+  <nav aria-label="Contact"><a href="mailto:contact@datahike.io">Contact</a><a href="https://simm.is/open-source/">Working with Simmis</a></nav>
+</footer>
 </body>
 </html>
-
