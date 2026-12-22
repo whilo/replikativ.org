@@ -21,15 +21,15 @@
     h1,h2 {line-height:1.09;letter-spacing:-.05em;text-wrap:balance}
     h1 {font-size:clamp(3.1rem,10vw,6.4rem);margin:.54em 0 .2em}
     h2 {font-size:clamp(1.9rem,5vw,2.6rem);margin:0 0 .55em}
-    p,dd {max-width:65ch;color:var(--muted)}
-    .lead {font-size:clamp(20px,2.6vw,26px);line-height:1.45;letter-spacing:-.022em;max-width:52ch;margin:0}
+    p,dd {color:var(--muted)}
+    .lead {font-size:clamp(20px,2.6vw,26px);line-height:1.45;letter-spacing:-.022em;margin:0}
     svg {display:block;width:100%;margin:1.6rem 0 2rem;overflow:visible}
     section {margin-bottom:3.2rem}
     dl {margin:2rem 0}
     dt span {display:block;color:var(--muted);font:14px ui-monospace,monospace;margin-bottom:.55rem}
     dt {line-height:1.32;letter-spacing:-.025em;text-wrap:balance}
     dd a {font-weight:550}
-    .try {display:inline-block;margin-top:.55rem;font-size:16px}
+    .try {display:block;width:fit-content;margin-top:.55rem;font-size:16px}
     #community {border-top:1px solid var(--line);padding-top:2rem}
     dl div {border-top:1px solid var(--line);display:grid;grid-template-columns:29% 1fr;gap:5%;padding:1.35rem 0}
     dt {font-weight:600;font-size:19px}
@@ -50,7 +50,7 @@
 </header>
 <main>
   <h1>Replikativ</h1>
-  <p class="lead">What if you could branch a running program as easily as you branch your code?</p>
+  <p class="lead">Open-source tools for versioned data and computation in Clojure.</p>
   <svg viewBox="0 0 980 138" aria-hidden="true" fill="var(--paper)" stroke-width="3">
     <g stroke="currentColor">
       <path d="M0 69H980"/>
@@ -71,24 +71,25 @@
   </svg>
 
   <section id="projects">
-    <h2>One history, several futures</h2>
-    <p>Say you’re halfway through a simulation of the morning rush hour. What happens if you send an extra bus down the busiest route? You’d like to run the rest of the morning twice, with the same people waiting at the same stops at 8:15.</p>
-    <p>In Clojure, two versions of a collection can share the parts that haven’t changed. At Replikativ we’ve been exploring how far that idea travels. Can we share the first half of the morning, too?</p>
-    <p>Start with the library that solves your problem. Here’s how they fit together.</p>
+    <h2>The right to fork</h2>
+    <p>With Git, we can work on the same code for years, disagree about where to take it and each try our own idea. Why should that freedom end at the database?</p>
+    <p>The <a href="https://github.com/replikativ/replikativ">original Replikativ project</a> let people edit shared data on their own machines and reconcile their changes later. In 2016 we wrote about <a href="https://github.com/replikativ/replikativ/blob/master/vision.md">“the right to fork and dissent”</a>. Today we’re asking whether we can fork a running program, too.</p>
+    <p>Imagine we’re simulating the morning rush hour. You’d send an extra bus down the busiest route. I’d hold it at the station for the next train. At 8:15 we fork the simulation. Now we can try both plans with exactly the same people waiting at the stops.</p>
+    <p>What makes this practical is a familiar idea from Clojure. Two versions of a collection can share the parts that haven’t changed. Here the two branches share the state we’ve already computed, so we only simulate the first half of the morning once.</p>
     <dl>
       <div>
         <dt><span>01 / Data</span>What was true at 8:15?</dt>
-        <dd><a href="https://github.com/replikativ/datahike">Datahike</a> lets you query earlier database states with Datalog. <a href="https://github.com/replikativ/konserve">Konserve</a> provides the storage interface underneath. You can also keep versions of a full-text index with <a href="https://github.com/replikativ/scriptum">Scriptum</a>, a vector index with <a href="https://github.com/replikativ/proximum">Proximum</a> or columnar data with <a href="https://github.com/replikativ/stratum">Stratum</a>.<br>
+        <dd><a href="https://github.com/replikativ/datahike">Datahike</a> lets you query earlier database states with Datalog. <a href="https://github.com/replikativ/konserve">Konserve</a> provides the storage interface underneath. You can also keep versions of a full-text index with <a href="https://github.com/replikativ/scriptum">Scriptum</a>, a vector index with <a href="https://github.com/replikativ/proximum">Proximum</a> or columnar data with <a href="https://github.com/replikativ/stratum">Stratum</a>.
         <a class="try" href="https://datahike.io/">Explore the Datahike ecosystem →</a></dd>
       </div>
       <div>
         <dt><span>02 / Execution</span>Can both mornings keep running?</dt>
-        <dd><a href="https://github.com/replikativ/spindel">Spindel</a> lets you fork the state of a reactive program and continue each copy independently. <a href="https://github.com/replikativ/yggdrasil">Yggdrasil</a> gives different systems a common way to describe branches and merges. <a href="https://github.com/replikativ/geschichte">Geschichte</a> makes Git history queryable in Datahike.<br>
+        <dd><a href="https://github.com/replikativ/spindel">Spindel</a> lets you fork the state of a reactive program and continue each copy independently. <a href="https://github.com/replikativ/yggdrasil">Yggdrasil</a> gives different systems a common way to describe branches and merges. <a href="https://github.com/replikativ/geschichte">Geschichte</a> makes Git history queryable in Datahike.
         <a class="try" href="https://simm.is/blog/a-repl-you-can-fork/">Fork a running Clojure REPL in your browser →</a></dd>
       </div>
       <div>
         <dt><span>03 / Inference</span>Which simulations fit what we saw?</dt>
-        <dd>Suppose you counted passengers at just three stops. With <a href="https://github.com/replikativ/foerster">Foerster</a> you can use those observations to weigh possible explanations in a probabilistic model. <a href="https://github.com/replikativ/raster">Raster</a> handles numerical computation. <a href="https://github.com/replikativ/foerster-marketing">Foerster Marketing</a> is an experimental library that combines both libraries to compare advertising budgets.<br>
+        <dd>Suppose you counted passengers at just three stops. With <a href="https://github.com/replikativ/foerster">Foerster</a> you can use those observations to weigh possible explanations in a probabilistic model. <a href="https://github.com/replikativ/raster">Raster</a> handles numerical computation. <a href="https://github.com/replikativ/foerster-marketing">Foerster Marketing</a> is an experimental library that combines both libraries to compare advertising budgets.
         <a class="try" href="https://simm.is/city/">Explore a simulated weekday in two cities →</a></dd>
       </div>
       <div>
@@ -101,7 +102,7 @@
       </div>
       <div>
         <dt><span>06 / Applications</span>What did we decide?</dt>
-        <dd><a href="https://github.com/replikativ/kontor">Kontor</a> keeps double-entry accounts in Datahike so you can query the books. In <a href="https://github.com/replikativ/simmis">Simmis</a>, people and AI agents share a workspace where they can trace a decision back to the evidence behind it.<br>
+        <dd><a href="https://github.com/replikativ/kontor">Kontor</a> keeps double-entry accounts in Datahike so you can query the books. In <a href="https://github.com/replikativ/simmis">Simmis</a>, people and AI agents share a workspace where they can trace a decision back to the evidence behind it.
         <a class="try" href="https://simm.is/business/">Follow an invoice through a team’s review →</a></dd>
       </div>
     </dl>
@@ -109,13 +110,12 @@
   </section>
   <section id="community">
     <h2>What are you building?</h2>
-    <p>Replikativ began with <a href="https://christian.weilbach.name/">Christian Weilbach</a> and a question about <a href="https://github.com/replikativ/replikativ">sharing data between peers</a>. The projects have grown through people bringing their own problems to the work.</p>
     <p>Maybe you’ve written a storage adapter, or a coding agent helped you adapt a library to your project. We’d love to see the smallest example that shows why you needed the change. A failing test, a documentation fix or a question is a good first contribution.</p>
-    <p>Join <a href="https://clojurians.slack.com/archives/CB7GJAN0L">#replikativ on Clojurians Slack</a> or open an issue in the relevant repository.</p>
+    <p>On Clojurians Slack, join <a href="https://clojurians.slack.com/archives/CB7GJAN0L">#datahike</a> for database and storage questions or #simmis for agents and applications. You can also open an issue in any project’s repository.</p>
   </section>
 </main>
 <footer>
-  <span>© Christian Weilbach</span>
+  <span>© <a href="https://christian.weilbach.name/">Christian Weilbach</a></span>
   <nav aria-label="Contact"><a href="mailto:contact@datahike.io">Contact</a><a href="https://simm.is/open-source/">Working with Simmis</a></nav>
 </footer>
 </body>
