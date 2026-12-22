@@ -25,13 +25,19 @@
     .lead {font-size:clamp(20px,2.6vw,26px);line-height:1.45;letter-spacing:-.022em;max-width:52ch;margin:0}
     svg {display:block;width:100%;margin:1.6rem 0 2rem;overflow:visible}
     section {margin-bottom:3.2rem}
-    dl {margin:1.7rem 0}
-    dl div {border-top:1px solid var(--line);display:grid;grid-template-columns:28% 1fr;align-items:baseline;padding:.53rem 0}
+    dl {margin:2rem 0}
+    dt span {display:block;color:var(--muted);font:14px ui-monospace,monospace;margin-bottom:.55rem}
+    dt {line-height:1.32;letter-spacing:-.025em;text-wrap:balance}
+    dd a {font-weight:550}
+    .try {display:inline-block;margin-top:.55rem;font-size:16px}
+    #community {border-top:1px solid var(--line);padding-top:2rem}
+    dl div {border-top:1px solid var(--line);display:grid;grid-template-columns:29% 1fr;gap:5%;padding:1.35rem 0}
     dt {font-weight:600;font-size:19px}
     dd {margin:0}
     footer {border-top:1px solid var(--line);margin-bottom:2rem}
     @media(max-width:650px){
-      dl div {display:block;padding:.5rem 0 1.1rem}
+      dl div {display:block;padding:1.3rem 0}
+      dt {margin-bottom:.65rem}
       header span {width:100%}
       svg {margin:1.25rem 0 2rem}
     }
@@ -39,12 +45,12 @@
 </head>
 <body>
 <header>
-  <span>org.replikativ</span>
+  <span>org.replikativ · Open source</span>
   <nav aria-label="Main"><a href="#projects">Projects</a><a href="#community">Community</a><a href="https://github.com/replikativ">GitHub ↗</a></nav>
 </header>
 <main>
   <h1>Replikativ</h1>
-  <p class="lead">We build open-source libraries for people who want to work from the same history and try different futures.</p>
+  <p class="lead">What if you could branch a running program as easily as you branch your code?</p>
   <svg viewBox="0 0 980 138" aria-hidden="true" fill="var(--paper)" stroke-width="3">
     <g stroke="currentColor">
       <path d="M0 69H980"/>
@@ -63,25 +69,49 @@
       <circle cx="845" cy="69" r="7"/><circle cx="970" cy="12" r="7"/>
     </g>
   </svg>
+
   <section id="projects">
-    <h2>Start with a project</h2>
-    <p>A branch can share the unchanged parts of a database with the original.  That makes it practical to keep several versions around.  We’re exploring how far the same idea can take us, from a search index to a running program.</p>
+    <h2>One history, several futures</h2>
+    <p>Say you’re halfway through a simulation of the morning rush hour. What happens if you send an extra bus down the busiest route? You’d like to run the rest of the morning twice, with the same people waiting at the same stops at 8:15.</p>
+    <p>In Clojure, two versions of a collection can share the parts that haven’t changed. At Replikativ we’ve been exploring how far that idea travels. Can we share the first half of the morning, too?</p>
+    <p>Start with the library that solves your problem. Here’s how they fit together.</p>
     <dl>
-      <div><dt><a href="https://github.com/replikativ/datahike">Datahike</a></dt><dd>Query a versioned database with Datalog.  Revisit an earlier state or branch from it.  <a href="https://datahike.io/">Explore Datahike</a></dd></div>
-      <div><dt><a href="https://github.com/replikativ/scriptum">Scriptum</a></dt><dd>Branch a Lucene full-text index to test changes to search.</dd></div>
-      <div><dt><a href="https://github.com/replikativ/proximum">Proximum</a></dt><dd>Keep versions of a vector index for similarity search.</dd></div>
-      <div><dt><a href="https://github.com/replikativ/stratum">Stratum</a></dt><dd>Run analytical queries over versioned columnar data.</dd></div>
-      <div><dt><a href="https://github.com/replikativ/yggdrasil">Yggdrasil</a></dt><dd>Coordinate branches across several data stores.</dd></div>
-      <div><dt><a href="https://github.com/replikativ/spindel">Spindel</a></dt><dd>Fork a running computation and continue each copy independently.</dd></div>
-      <div><dt><a href="https://github.com/replikativ/foerster">Foerster</a></dt><dd>Run probabilistic simulations with your application’s own logic.</dd></div>
+      <div>
+        <dt><span>01 / Data</span>What was true at 8:15?</dt>
+        <dd><a href="https://github.com/replikativ/datahike">Datahike</a> lets you query earlier database states with Datalog. <a href="https://github.com/replikativ/konserve">Konserve</a> provides the storage interface underneath. You can also keep versions of a full-text index with <a href="https://github.com/replikativ/scriptum">Scriptum</a>, a vector index with <a href="https://github.com/replikativ/proximum">Proximum</a> or columnar data with <a href="https://github.com/replikativ/stratum">Stratum</a>.<br>
+        <a class="try" href="https://datahike.io/">Explore the Datahike ecosystem →</a></dd>
+      </div>
+      <div>
+        <dt><span>02 / Execution</span>Can both mornings keep running?</dt>
+        <dd><a href="https://github.com/replikativ/spindel">Spindel</a> lets you fork the state of a reactive program and continue each copy independently. <a href="https://github.com/replikativ/yggdrasil">Yggdrasil</a> gives different systems a common way to describe branches and merges. <a href="https://github.com/replikativ/geschichte">Geschichte</a> makes Git history queryable in Datahike.<br>
+        <a class="try" href="https://simm.is/blog/a-repl-you-can-fork/">Fork a running Clojure REPL in your browser →</a></dd>
+      </div>
+      <div>
+        <dt><span>03 / Inference</span>Which simulations fit what we saw?</dt>
+        <dd>Suppose you counted passengers at just three stops. With <a href="https://github.com/replikativ/foerster">Foerster</a> you can use those observations to weigh possible explanations in a probabilistic model. <a href="https://github.com/replikativ/raster">Raster</a> handles numerical computation. <a href="https://github.com/replikativ/foerster-marketing">Foerster Marketing</a> is an experimental library that combines both libraries to compare advertising budgets.<br>
+        <a class="try" href="https://simm.is/city/">Explore a simulated weekday in two cities →</a></dd>
+      </div>
+      <div>
+        <dt><span>04 / Proofs</span>Does faster code give the same answer?</dt>
+        <dd><a href="https://github.com/replikativ/ansatz">Ansatz</a> brings a Lean 4–compatible proof kernel to Clojure. The experimental <a href="https://github.com/replikativ/wandler">Wandler</a> uses it to check optimizations of data pipelines. With <a href="https://github.com/replikativ/klara">Klara</a> we’re investigating how a running program could check and adopt changes to its own code.</dd>
+      </div>
+      <div>
+        <dt><span>05 / Agents</span>Who gets to try a change?</dt>
+        <dd>In <a href="https://github.com/replikativ/dvergr">Dvergr</a>, people, Clojure functions and AI agents can work on a task together. Agents can try alternatives on separate branches and bring their work back for review. <a href="https://github.com/replikativ/muschel">Muschel</a> gives agents a Bash interpreter with explicit controls over what they can access.</dd>
+      </div>
+      <div>
+        <dt><span>06 / Applications</span>What did we decide?</dt>
+        <dd><a href="https://github.com/replikativ/kontor">Kontor</a> keeps double-entry accounts in Datahike so you can query the books. In <a href="https://github.com/replikativ/simmis">Simmis</a>, people and AI agents share a workspace where they can trace a decision back to the evidence behind it.<br>
+        <a class="try" href="https://simm.is/business/">Follow an invoice through a team’s review →</a></dd>
+      </div>
     </dl>
-    <p>See how people use these ideas in <a href="https://github.com/replikativ/kontor">Kontor</a>, a double-entry ledger, and <a href="https://simm.is/">Simmis</a>, a workspace for people and AI agents.</p>
     <p><a href="https://github.com/replikativ">All repositories</a> · <a href="https://clojars.org/groups/org.replikativ">Packages on Clojars</a></p>
   </section>
   <section id="community">
     <h2>What are you building?</h2>
-    <p>Join us in <a href="https://clojurians.slack.com/archives/CB7GJAN0L">#replikativ on Clojurians Slack</a>.  Tell us what you’re trying, share a small example or ask where to start.  If you find a bug, a failing test in the relevant repository is particularly welcome.</p>
-    <p>The work began with <a href="https://christian.weilbach.name">Christian Weilbach</a> and a question about <a href="https://github.com/replikativ/replikativ">sharing data between peers</a>.  Today the projects also draw on research in probabilistic programming and simulator-based inference.</p>
+    <p>Replikativ began with <a href="https://christian.weilbach.name/">Christian Weilbach</a> and a question about <a href="https://github.com/replikativ/replikativ">sharing data between peers</a>. The projects have grown through people bringing their own problems to the work.</p>
+    <p>Maybe you’ve written a storage adapter, or a coding agent helped you adapt a library to your project. We’d love to see the smallest example that shows why you needed the change. A failing test, a documentation fix or a question is a good first contribution.</p>
+    <p>Join <a href="https://clojurians.slack.com/archives/CB7GJAN0L">#replikativ on Clojurians Slack</a> or open an issue in the relevant repository.</p>
   </section>
 </main>
 <footer>
